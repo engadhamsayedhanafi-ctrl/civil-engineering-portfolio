@@ -1,0 +1,1757 @@
+
+/* =========================================================
+ADHAM SAYED — ARCHITECTURE PORTFOLIO
+ملف التصميم الرئيسي للموقع.
+========================================================= */
+
+
+/* 01 — متغيرات التصميم.
+غيّر القيم هنا لتغيير الألوان والخطوط الأساسية في الموقع كله. */
+:root {
+--paper: #f2eee7;       /* خلفية بيج فاتحة. */
+--paper-deep: #e7dfd5;  /* لون خلفية ثانوي. */
+--ink: #25231f;         /* لون النص الأساسي. */
+--muted: #7d776f;       /* لون النصوص الثانوية. */
+--line: rgba(50, 45, 39, .17); /* لون الخطوط الفاصلة. */
+--accent: #98775f;      /* اللون البني المميز. */
+
+--serif: "Playfair Display", Georgia, serif;
+--sans: "DM Sans", Arial, sans-serif;
+
+--page-width: 1320px;   /* أقصى عرض للمحتوى على الشاشات الكبيرة. */
+}
+
+
+/* 02 — الإعدادات العامة لجميع العناصر. */
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;  /* تمرير ناعم بين أقسام الصفحة. */
+scroll-padding-top: 84px; /* مساحة حتى لا يغطي الهيدر عنوان القسم. */
+}
+
+body {
+margin: 0;
+background: var(--paper);
+color: var(--ink);
+font-family: var(--sans);
+font-size: 14px;
+-webkit-font-smoothing: antialiased;
+}
+
+/* منع تحريك الصفحة الخلفية أثناء فتح القائمة الجانبية. */
+body.menu-is-open {
+overflow: hidden;
+}
+
+img {
+display: block;
+width: 100%;
+object-fit: cover;
+}
+
+a {
+color: inherit;
+text-decoration: none;
+}
+
+button {
+color: inherit;
+font: inherit;
+}
+
+button,
+a {
+-webkit-tap-highlight-color: transparent;
+}
+
+/* إظهار إطار واضح عند التنقل باستخدام لوحة المفاتيح. */
+button:focus-visible,
+a:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 4px;
+}
+
+.section-anchor {
+scroll-margin-top: 80px;
+}
+
+.cms-hidden {
+display: none !important;
+}
+
+
+/* 03 — الهيدر العلوي.
+يحتوي على اللوجو والاسم وروابط التنقل. */
+.site-header {
+height: 76px;
+padding: 0 4.6%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 28px;
+
+position: sticky;
+top: 0;
+z-index: 30;
+
+background: rgba(242, 238, 231, .94);
+border-bottom: 1px solid var(--line);
+backdrop-filter: blur(12px);
+}
+
+/* تنسيق اللوجو والاسم. */
+.brand {
+display: inline-flex;
+align-items: center;
+gap: 13px;
+flex-shrink: 0;
+}
+
+.brand-mark {
+width: 32px;
+height: 40px;
+display: block;
+object-fit: contain;
+}
+
+.brand-name {
+font-size: 10px;
+font-weight: 700;
+letter-spacing: .25em;
+white-space: nowrap;
+}
+
+/* روابط التنقل على الكمبيوتر. */
+.desktop-nav {
+height: 100%;
+display: flex;
+align-items: center;
+gap: clamp(22px, 4.1vw, 62px);
+}
+
+.nav-link {
+height: 100%;
+display: inline-flex;
+align-items: center;
+position: relative;
+font-size: 11px;
+transition: color .2s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+color: var(--accent);
+}
+
+/* الخط البني أسفل القسم النشط في الهيدر. */
+.nav-link.is-active::after {
+content: "";
+height: 3px;
+width: 34px;
+border-radius: 3px 3px 0 0;
+
+position: absolute;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+
+background: var(--accent);
+}
+
+/* زر القائمة مخفي على الكمبيوتر ويظهر على الموبايل. */
+.menu-toggle {
+display: none;
+width: 42px;
+height: 42px;
+padding: 0;
+border: 0;
+background: transparent;
+
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+
+.menu-toggle svg {
+width: 23px;
+height: 23px;
+stroke-width: 1.5;
+}
+
+
+/* 04 — القائمة الجانبية للموبايل.
+تتحرك من خارج الشاشة إلى الداخل عند إضافة menu-is-open. */
+.menu-backdrop {
+position: fixed;
+inset: 0;
+z-index: 39;
+
+background: rgba(26, 24, 21, .52);
+opacity: 0;
+visibility: hidden;
+
+transition:
+opacity .28s ease,
+visibility .28s ease;
+}
+
+.mobile-menu {
+position: fixed;
+z-index: 40;
+top: 0;
+right: 0;
+
+width: min(390px, 88vw);
+height: 100vh;
+height: 100dvh;
+
+padding: 25px 27px 30px;
+display: flex;
+flex-direction: column;
+overflow-y: auto;
+
+background: var(--paper);
+
+/* القائمة تبدأ خارج الشاشة ناحية اليمين. */
+transform: translateX(102%);
+
+transition: transform .34s cubic-bezier(.2, .7, .2, 1);
+
+box-shadow: -12px 0 35px rgba(20, 18, 15, .08);
+}
+
+/* إظهار الخلفية المعتمة عندما تكون القائمة مفتوحة. */
+body.menu-is-open .menu-backdrop {
+opacity: 1;
+visibility: visible;
+}
+
+/* إدخال القائمة إلى الشاشة. */
+body.menu-is-open .mobile-menu {
+transform: translateX(0);
+}
+
+/* رأس القائمة وفيه الاسم وزر الإغلاق. */
+.mobile-menu-header {
+min-height: 53px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+padding-bottom: 22px;
+border-bottom: 1px solid var(--line);
+}
+
+.menu-close {
+width: 40px;
+height: 40px;
+border: 0;
+background: transparent;
+
+display: inline-flex;
+align-items: center;
+justify-content: center;
+
+cursor: pointer;
+}
+
+.menu-close svg {
+width: 25px;
+height: 25px;
+stroke-width: 1.3;
+}
+
+/* روابط الأقسام داخل القائمة. */
+.mobile-nav {
+display: flex;
+flex-direction: column;
+margin: 24px 0 28px;
+}
+
+.mobile-nav-link {
+display: flex;
+align-items: baseline;
+gap: 15px;
+
+padding: 15px 0 15px 15px;
+border-left: 2px solid transparent;
+
+font: 27px/1.15 var(--serif);
+
+transition:
+color .2s ease,
+border-color .2s ease,
+padding .2s ease;
+}
+
+/* الأرقام الصغيرة قبل أسماء الأقسام. */
+.mobile-nav-link span {
+color: #aaa196;
+font: 9px var(--sans);
+letter-spacing: .1em;
+}
+
+/* تمييز الرابط النشط عند المرور عليه أو اختياره. */
+.mobile-nav-link:hover,
+.mobile-nav-link.is-active {
+color: var(--accent);
+border-left-color: var(--accent);
+padding-left: 20px;
+}
+
+/* العبارة الموجودة أسفل قائمة التنقل. */
+.menu-note {
+max-width: 250px;
+margin: auto 0 25px;
+padding-top: 23px;
+
+border-top: 1px solid var(--line);
+
+color: var(--muted);
+font-size: 9px;
+letter-spacing: .22em;
+line-height: 2.1;
+}
+
+
+/* 05 — روابط التواصل وأيقوناتها. */
+.social-links {
+display: flex;
+}
+
+.menu-socials {
+flex-direction: column;
+gap: 17px;
+}
+
+.social-link {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+
+min-width: 0;
+
+color: var(--ink);
+font-size: 11px;
+line-height: 1.5;
+
+transition: color .2s ease;
+}
+
+.social-link:hover {
+color: var(--accent);
+}
+
+.social-link svg {
+width: 19px;
+height: 19px;
+flex: 0 0 19px;
+stroke-width: 1.7;
+}
+
+.social-link i {
+width: 20px;
+flex: 0 0 20px;
+font-size: 17px;
+line-height: 1;
+text-align: center;
+}
+
+
+/* 06 — الواجهة الرئيسية Hero.
+عمود للنص وعمود للصورة على الكمبيوتر. */
+.hero {
+min-height: 510px;
+
+padding:
+50px
+max(7vw, calc((100vw - var(--page-width)) / 2));
+
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+gap: 3vw;
+
+position: relative;
+overflow: hidden;
+
+border-bottom: 1px solid var(--line);
+}
+
+/* خلفية زخرفية مستوحاة من الرسومات المعمارية. */
+.hero-sketch {
+position: absolute;
+inset: 0 29% 0 38%;
+
+opacity: .15;
+pointer-events: none;
+
+background:
+url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=75")
+center / cover;
+
+mix-blend-mode: multiply;
+
+mask-image:
+linear-gradient(90deg, transparent, #000 40%, transparent);
+}
+
+/* وضع محتوى الواجهة فوق الخلفية. */
+.hero-copy,
+.hero-visual {
+position: relative;
+z-index: 1;
+}
+
+/* عبارة Hello, I'm والخط المجاور لها. */
+.hello-line {
+display: flex;
+align-items: center;
+gap: 15px;
+
+margin: 0 0 15px;
+
+color: var(--muted);
+font-size: 12px;
+}
+
+.hello-line::after {
+content: "";
+width: 100px;
+height: 1px;
+background: var(--muted);
+}
+
+/* اسمك الرئيسي. */
+.hero h1 {
+margin: 0 0 20px;
+
+font: 400 clamp(48px, 6.2vw, 82px)/.98 var(--serif);
+letter-spacing: -.055em;
+white-space: nowrap;
+}
+
+/* تلوين كلمة SAYED بالبني. */
+.hero h1 span:last-child {
+color: var(--accent);
+}
+
+/* التخصص المكتوب أسفل الاسم. */
+.hero-role {
+margin: 0 0 20px;
+
+font-size: 10px;
+font-weight: 700;
+letter-spacing: .38em;
+}
+
+/* النبذة القصيرة. */
+.hero-intro {
+margin: 0 0 20px;
+
+color: var(--muted);
+font-size: 13px;
+line-height: 1.8;
+}
+
+/* ترتيب روابط التواصل أسفل النبذة. */
+.hero-socials {
+flex-wrap: wrap;
+gap: 12px 18px;
+}
+
+.hero-socials .social-link {
+font-size: 10px;
+}
+
+.hero-socials .social-link svg {
+width: 15px;
+height: 15px;
+flex-basis: 15px;
+}
+
+/* زر Scroll Down أسفل النص. */
+.scroll-cue {
+display: inline-flex;
+align-items: center;
+gap: 14px;
+
+margin-top: 43px;
+
+color: var(--muted);
+font-size: 8px;
+letter-spacing: .23em;
+}
+
+.scroll-cue-circle {
+width: 23px;
+height: 23px;
+
+border: 1px solid var(--muted);
+border-radius: 50%;
+
+position: relative;
+}
+
+/* الخط الرأسي الذي يمر من دائرة Scroll Down. */
+.scroll-cue-circle::after {
+content: "";
+
+position: absolute;
+left: 10px;
+top: 5px;
+
+height: 28px;
+width: 1px;
+
+background: var(--muted);
+}
+
+/* مساحة الصورة الشخصية. */
+.hero-visual {
+min-height: 390px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* إطار الصورة والطبقات البنية خلفها. */
+.portrait-frame {
+width: min(330px, 68%);
+height: 350px;
+
+position: relative;
+margin-left: 4%;
+
+background: var(--paper-deep);
+}
+
+.portrait-frame::before {
+content: "";
+
+position: absolute;
+z-index: -1;
+
+inset: -16px -17px 18px 20px;
+
+background: #c3ae99;
+}
+
+.portrait-frame::after {
+content: "";
+
+position: absolute;
+z-index: -1;
+
+left: -17px;
+bottom: -18px;
+
+width: 25%;
+height: 102%;
+
+background: rgba(83, 78, 70, .7);
+}
+
+/* ضبط الصورة داخل الإطار. */
+.portrait-frame img {
+height: 100%;
+filter: saturate(.62);
+}
+
+/* العبارة الموجودة بجوار الصورة. */
+.hero-side-note {
+width: 92px;
+margin: 0 0 0 34px;
+
+font-size: 8px;
+letter-spacing: .17em;
+line-height: 2.25;
+}
+
+.hero-side-note::after {
+content: "";
+
+display: block;
+
+width: 20px;
+height: 1px;
+
+margin-top: 18px;
+
+background: var(--accent);
+}
+
+
+/* 07 — التنسيق المشترك لعناوين الأقسام. */
+.content-section {
+padding:
+43px
+max(6vw, calc((100vw - var(--page-width)) / 2))
+49px;
+
+border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+display: flex;
+align-items: end;
+justify-content: space-between;
+gap: 20px;
+
+margin-bottom: 26px;
+}
+
+/* العناوين الصغيرة المكتوبة بحروف متباعدة. */
+.eyebrow {
+margin: 0 0 9px;
+
+font-size: 9px;
+font-weight: 700;
+letter-spacing: .34em;
+text-transform: uppercase;
+}
+
+/* العناوين الكبيرة مثل Selected Works وWho I Am. */
+h2 {
+margin: 0;
+
+font: 400 clamp(28px, 3vw, 38px)/1.12 var(--serif);
+letter-spacing: -.025em;
+}
+
+/* رابط عرض كل المشاريع أو الاسكتشات. */
+.view-all {
+flex-shrink: 0;
+
+color: var(--muted);
+font-size: 10px;
+
+text-decoration: underline;
+text-underline-offset: 4px;
+}
+
+.view-all span {
+display: inline-block;
+margin-left: 13px;
+
+font-size: 18px;
+text-decoration: none;
+}
+
+
+/* 08 — قسم المشاريع.
+ثلاث أعمدة على الكمبيوتر وعمود واحد على الموبايل. */
+.project-grid {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 25px;
+}
+
+.project-card {
+min-width: 0;
+}
+
+.project-image {
+display: block;
+overflow: hidden;
+margin-bottom: 12px;
+
+background: var(--paper-deep);
+}
+
+/* حجم صور المشاريع وحركة التكبير البسيطة عند المرور. */
+.project-image img {
+height: 205px;
+object-fit: cover;
+filter: saturate(.75);
+
+transition: transform .45s ease;
+}
+
+.project-card:hover .project-image img {
+transform: scale(1.035);
+}
+
+.project-number {
+margin: 0 0 3px;
+font: 13px var(--serif);
+}
+
+.project-title-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.project-title-row h3 {
+margin: 0;
+font: 400 17px var(--serif);
+}
+
+.project-title-row a {
+font-size: 20px;
+transition: transform .2s ease;
+}
+
+.project-title-row a:hover {
+transform: translateX(4px);
+}
+
+.project-meta {
+margin: 5px 0 0;
+
+color: var(--muted);
+font-size: 10px;
+}
+
+.project-meta span {
+margin: 0 7px;
+}
+
+.project-meta span[data-cms-text] {
+margin: 0;
+}
+
+
+/* 09 — قسم About Me.
+الصورة والنبذة جنب بعضهما على الكمبيوتر. */
+.about-section {
+display: grid;
+grid-template-columns: .9fr 1.1fr;
+align-items: center;
+gap: 5vw;
+}
+
+/* الصورة التي يظهر عليها الاقتباس. */
+.about-image {
+min-height: 380px;
+position: relative;
+overflow: hidden;
+background: #b7afa3;
+}
+
+.about-image img {
+position: absolute;
+inset: 0;
+
+height: 100%;
+
+filter: brightness(.72) saturate(.55);
+}
+
+/* الاقتباس الأبيض فوق الصورة. */
+.about-image blockquote {
+position: absolute;
+left: 9%;
+bottom: 10%;
+
+max-width: 250px;
+margin: 0;
+
+color: #f7f2ea;
+font: italic clamp(21px, 2.4vw, 30px)/1.42 var(--serif);
+}
+
+.about-image blockquote::after {
+content: "";
+
+display: block;
+
+width: 26px;
+height: 1px;
+
+margin-top: 17px;
+
+background: #f7f2ea;
+}
+
+.about-copy h2 {
+margin-bottom: 17px;
+}
+
+.about-description {
+max-width: 470px;
+margin: 0;
+
+color: var(--muted);
+font-size: 12px;
+line-height: 1.9;
+}
+
+/* ترتيب البيانات الشخصية في عمودين: اسم الحقل والقيمة. */
+.personal-details {
+display: grid;
+grid-template-columns: 88px minmax(0, 1fr);
+gap: 11px 16px;
+
+margin: 24px 0 0;
+font-size: 11px;
+}
+
+.personal-details dt {
+color: var(--muted);
+}
+
+.personal-details dd {
+margin: 0;
+}
+
+
+/* 10 — قسم البرامج والمهارات. */
+.skills-section {
+padding-top: 34px;
+padding-bottom: 38px;
+}
+
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+
+margin-top: 23px;
+}
+
+.skill-item {
+min-height: 76px;
+
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 8px;
+
+border-right: 1px solid var(--line);
+
+font-size: 10px;
+}
+
+.skill-item:last-child {
+border-right: 0;
+}
+
+.skill-symbol {
+font: 26px var(--serif);
+}
+
+
+/* 11 — قسم Sketchbook.
+صور الرسومات مع عناوينها وتواريخها. */
+.sketch-grid {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 24px;
+}
+
+.sketch-stack {
+position: relative;
+aspect-ratio: 4 / 3;
+overflow: hidden;
+margin-bottom: 10px;
+border: 1px solid var(--line);
+background: var(--paper-deep);
+}
+
+.sketch-slide {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+padding: 0;
+border: 0;
+background: #fff;
+cursor: pointer;
+opacity: 0;
+visibility: hidden;
+transform: rotateY(-12deg) scale(.97);
+transition: opacity .55s ease, transform .65s ease, visibility .55s;
+}
+
+.sketch-slide.is-active {
+opacity: 1;
+visibility: visible;
+transform: none;
+}
+
+.sketch-slide img {
+height: 100%;
+width: 100%;
+object-fit: contain;
+filter: none;
+background: #fff;
+}
+
+.sketch-counter {
+position: absolute;
+right: 10px;
+bottom: 10px;
+z-index: 2;
+padding: 5px 8px;
+background: rgba(37, 35, 31, .76);
+color: #fff;
+font-size: 9px;
+letter-spacing: .1em;
+pointer-events: none;
+}
+
+.sketch-card h3 {
+margin: 0;
+
+font-size: 11px;
+font-weight: 500;
+line-height: 1.5;
+}
+
+.sketch-card p {
+margin: 5px 0 0;
+
+color: var(--muted);
+font-size: 9px;
+}
+
+.drawing-dialog {
+width: min(94vw, 1280px);
+max-width: none;
+max-height: 94vh;
+margin: auto;
+padding: 24px 68px 18px;
+overflow: visible;
+border: 1px solid rgba(255, 255, 255, .18);
+background: #211f1c;
+color: var(--paper);
+box-shadow: 0 24px 90px rgba(0, 0, 0, .35);
+}
+
+.drawing-dialog::backdrop {
+background: rgba(18, 17, 15, .84);
+backdrop-filter: blur(5px);
+}
+
+.drawing-dialog figure {
+display: flex;
+height: min(82vh, 900px);
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 12px;
+margin: 0;
+}
+
+.drawing-dialog figure img {
+width: 100%;
+height: calc(82vh - 30px);
+object-fit: contain;
+background: #211f1c;
+}
+
+.drawing-dialog figcaption {
+color: rgba(242, 238, 231, .75);
+font-size: 11px;
+letter-spacing: .08em;
+text-align: center;
+}
+
+.drawing-dialog-close,
+.drawing-dialog-nav {
+position: absolute;
+z-index: 2;
+display: grid;
+place-items: center;
+border: 1px solid rgba(255, 255, 255, .3);
+border-radius: 50%;
+background: rgba(37, 35, 31, .8);
+color: #fff;
+cursor: pointer;
+}
+
+.drawing-dialog-close {
+top: 12px;
+right: 12px;
+width: 40px;
+height: 40px;
+font-size: 27px;
+}
+
+.drawing-dialog-nav {
+top: 50%;
+width: 44px;
+height: 44px;
+font-size: 24px;
+transform: translateY(-50%);
+}
+
+.drawing-dialog-prev {
+left: 12px;
+}
+
+.drawing-dialog-next {
+right: 12px;
+}
+
+.drawing-dialog-close:hover,
+.drawing-dialog-nav:hover {
+border-color: var(--accent);
+color: var(--paper-deep);
+}
+
+/* خلفية واحدة مستمرة خلف التواصل والتذييل دون فاصل. */
+.contact-footer {
+background:
+linear-gradient(
+    90deg,
+    rgba(242, 238, 231, .94),
+    rgba(242, 238, 231, .81)
+),
+url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80")
+center / cover;
+}
+
+/* 12 — قسم التواصل في نهاية الصفحة. */
+.contact-section {
+padding:
+40px
+max(6vw, calc((100vw - var(--page-width)) / 2));
+background: transparent;
+}
+
+.contact-content {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 30px;
+}
+
+.contact-content h2 {
+max-width: 220px;
+}
+
+/* ترتيب روابط التواصل بجوار بعضها. */
+.contact-socials {
+display: flex;
+flex-wrap: wrap;
+gap: 18px 25px;
+}
+
+.contact-socials .social-link {
+font-size: 11px;
+}
+
+
+/* 13 — التذييل أسفل الصفحة. */
+.site-footer {
+padding: 18px max(6vw, calc((100vw - var(--page-width)) / 2));
+
+display: flex;
+justify-content: space-between;
+gap: 20px;
+
+background: transparent;
+color: var(--ink);
+font-size: 11px;
+letter-spacing: .02em;
+}
+
+
+/* 14 — تحسين التصميم على التابلت. */
+@media (min-width: 761px) and (max-width: 1000px) {
+
+.site-header {
+padding-inline: 3%;
+}
+
+.desktop-nav {
+gap: 22px;
+}
+
+.sketch-grid {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 16px;
+}
+
+.hero {
+padding-inline: 5%;
+grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+
+.hero h1 {
+font-size: clamp(42px, 5.3vw, 54px);
+white-space: normal;
+}
+
+.portrait-frame {
+width: 60%;
+height: 300px;
+margin-left: 0;
+}
+
+.hero-side-note {
+width: 30%;
+margin-left: auto;
+font-size: 7px;
+line-height: 2;
+}
+
+.project-image img {
+height: 165px;
+}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+.about-section {
+grid-template-columns: minmax(0, 1fr);
+gap: 28px;
+}
+
+.about-image {
+height: clamp(300px, 40vw, 360px);
+min-height: 0;
+}
+
+.about-copy {
+max-width: 680px;
+}
+}
+
+
+/* 15 — تصميم الموبايل.
+أهم جزء لتغيير الصفحة من أعمدة عريضة إلى ترتيب رأسي. */
+@media (max-width: 760px) {
+
+html {
+scroll-padding-top: 70px;
+}
+
+/* تصغير الهيدر وإظهار زر القائمة. */
+.site-header {
+height: 66px;
+padding: 0 20px;
+gap: 12px;
+}
+
+.brand {
+gap: 10px;
+}
+
+.brand-mark {
+width: 27px;
+height: 34px;
+}
+
+.brand-name {
+font-size: 9px;
+letter-spacing: .21em;
+}
+
+/* إخفاء روابط الكمبيوتر. */
+.desktop-nav {
+display: none;
+}
+
+/* إظهار زر القائمة على الهاتف. */
+.menu-toggle {
+display: inline-flex;
+}
+
+
+/* الواجهة الرئيسية تتحول إلى عمود واحد. */
+.hero {
+min-height: auto;
+
+display: flex;
+flex-direction: column;
+align-items: stretch;
+gap: 0;
+
+padding: 34px 22px 28px;
+}
+
+.hero-sketch {
+inset: 18% 0 28% 25%;
+opacity: .11;
+}
+
+.hello-line {
+margin-bottom: 13px;
+}
+
+.hello-line::after {
+width: 75px;
+}
+
+.hero h1 {
+max-width: 100%;
+
+font-size: clamp(46px, 12.5vw, 66px);
+white-space: normal;
+
+margin-bottom: 17px;
+}
+
+.hero-role {
+font-size: 9px;
+letter-spacing: .27em;
+margin-bottom: 14px;
+}
+
+.hero-intro {
+font-size: 12px;
+margin-bottom: 17px;
+}
+
+.hero-socials {
+gap: 12px 15px;
+}
+
+.hero-socials .social-link {
+font-size: 10px;
+}
+
+.scroll-cue {
+margin-top: 27px;
+}
+
+/* الصورة تظهر تحت النص مع الحفاظ على الطبقات البنية. */
+.hero-visual {
+min-height: auto;
+height: 300px;
+margin-top: 26px;
+justify-content: flex-start;
+}
+
+.portrait-frame {
+width: 61%;
+height: 270px;
+margin-left: 12%;
+}
+
+.portrait-frame::before {
+inset: -12px -12px 16px 15px;
+}
+
+.portrait-frame::after {
+left: -12px;
+bottom: -14px;
+}
+
+.hero-side-note {
+width: 25%;
+margin-left: auto;
+
+font-size: 7px;
+letter-spacing: .1em;
+line-height: 2.05;
+}
+
+
+/* تقليل المسافات داخل الأقسام. */
+.content-section {
+padding: 32px 22px 35px;
+}
+
+.section-heading {
+flex-wrap: wrap;
+align-items: end;
+gap: 12px;
+row-gap: 10px;
+margin-bottom: 20px;
+}
+
+.eyebrow {
+font-size: 8px;
+letter-spacing: .27em;
+}
+
+h2 {
+font-size: 30px;
+}
+
+.view-all {
+font-size: 9px;
+}
+
+.view-all span {
+margin-left: 5px;
+}
+
+
+/* المشاريع تظهر واحدة أسفل الأخرى. */
+.project-grid {
+grid-template-columns: minmax(0, 1fr);
+gap: 24px;
+}
+
+.project-image {
+margin-bottom: 9px;
+}
+
+.project-image img {
+height: 195px;
+}
+
+.project-title-row h3 {
+font-size: 17px;
+}
+
+.project-meta {
+font-size: 10px;
+}
+
+
+/* صورة About Me والنص يظهران في عمود واحد. */
+.about-section {
+grid-template-columns: minmax(0, 1fr);
+gap: 25px;
+}
+
+.about-copy {
+order: 2;
+}
+
+.about-image {
+order: 1;
+height: clamp(250px, 72vw, 360px);
+min-height: 0;
+}
+
+.about-description {
+font-size: 13px;
+line-height: 1.8;
+}
+
+.personal-details {
+grid-template-columns: 80px minmax(0, 1fr);
+gap: 10px 12px;
+font-size: 11px;
+}
+
+
+/* المهارات تظهر في ثلاثة أعمدة تقريبًا على الموبايل. */
+.skills-section {
+padding-top: 30px;
+}
+
+.skills-grid {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+row-gap: 15px;
+}
+
+.skill-item:nth-child(3) {
+border-right: 0;
+}
+
+.skill-item:nth-child(4) {
+border-right: 1px solid var(--line);
+}
+
+.skill-item:nth-child(5) {
+border-right: 0;
+}
+
+
+/* عمودان على الهواتف الأكبر، وعمود واحد على الشاشات الأضيق لتوضيح اللوحات. */
+.sketch-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 19px 12px;
+}
+
+.sketch-card img {
+height: 100%;
+}
+
+.sketch-card h3 {
+font-size: 10px;
+}
+
+
+/* روابط التواصل تظهر رأسيًا في نهاية الصفحة. */
+.contact-section {
+padding: 32px 22px;
+}
+
+.contact-content {
+display: block;
+}
+
+.contact-content h2 {
+margin-bottom: 24px;
+}
+
+.contact-socials {
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: 16px;
+}
+
+.contact-socials .social-link {
+font-size: 11px;
+}
+
+.drawing-dialog {
+width: 100vw;
+max-height: 100dvh;
+height: 100dvh;
+padding: 56px 12px 20px;
+border: 0;
+}
+
+.drawing-dialog figure {
+height: calc(100dvh - 90px);
+}
+
+.drawing-dialog figure img {
+height: calc(100dvh - 132px);
+}
+
+.drawing-dialog-prev {
+left: 7px;
+}
+
+.drawing-dialog-next {
+right: 7px;
+}
+
+.site-footer {
+padding: 15px;
+flex-direction: column;
+gap: 8px;
+font-size: 11px;
+}
+}
+
+@media (max-width: 430px) {
+.sketch-grid {
+grid-template-columns: minmax(0, 1fr);
+gap: 24px;
+}
+}
+
+@media (max-width: 480px) {
+.hero-visual {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 22px;
+height: auto;
+padding-left: 0;
+}
+
+.portrait-frame {
+width: min(100%, 300px);
+margin-left: 0;
+}
+
+.hero-side-note {
+width: min(100%, 300px);
+margin: 0;
+font-size: 8px;
+letter-spacing: .13em;
+line-height: 1.8;
+text-align: center;
+}
+
+.hero-side-note::after {
+margin: 12px auto 0;
+}
+}
+
+
+/* 16 — الهواتف الصغيرة جدًا.
+تقليل الهوامش حتى لا يحدث تزاحم أفقي. */
+@media (max-width: 360px) {
+
+.site-header {
+padding-inline: 14px;
+}
+
+.brand-name {
+letter-spacing: .15em;
+}
+
+.hero {
+padding-inline: 17px;
+}
+
+.hero h1 {
+font-size: 44px;
+}
+
+.hero-role {
+letter-spacing: .2em;
+}
+
+.content-section,
+.contact-section {
+padding-inline: 17px;
+}
+
+.project-image img {
+height: 170px;
+}
+
+.mobile-menu {
+padding-inline: 21px;
+}
+}
+
+
+/* 17 — احترام إعداد تقليل الحركة في الجهاز. */
+@media (prefers-reduced-motion: reduce) {
+html {
+scroll-behavior: auto;
+}
+
+*,
+*::before,
+*::after {
+transition-duration: .01ms !important;
+animation-duration: .01ms !important;
+}
+}
+
+/* =========================================================
+POLISHED PRESENTATION — upgrades for a more editorial,
+premium portfolio feel while preserving the original layout.
+========================================================= */
+
+:root {
+--header-height: 76px;
+}
+
+.scroll-progress {
+position: fixed;
+top: 0;
+left: 0;
+z-index: 100;
+width: 0;
+height: 3px;
+background: var(--accent);
+transition: width .08s linear;
+}
+
+.site-header {
+transition:
+height .25s ease,
+box-shadow .25s ease,
+background .25s ease;
+}
+
+.site-header.is-scrolled {
+height: 68px;
+background: rgba(242, 238, 231, .98);
+box-shadow: 0 10px 30px rgba(55, 49, 42, .07);
+}
+
+.hero {
+isolation: isolate;
+}
+
+.hero::after {
+content: "";
+position: absolute;
+right: 0;
+bottom: 0;
+width: 38%;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(--accent));
+}
+
+.hero h1 {
+text-wrap: balance;
+}
+
+.portrait-frame {
+overflow: hidden;
+box-shadow: 18px 18px 0 rgba(152, 119, 95, .09);
+}
+
+.portrait-frame img {
+transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .5s ease;
+}
+
+.portrait-frame:hover img {
+transform: scale(1.025);
+filter: saturate(.82);
+}
+
+.project-card {
+transition: transform .35s ease;
+}
+
+.project-card:hover {
+transform: translateY(-7px);
+}
+
+.project-image {
+position: relative;
+}
+
+.project-image::after {
+content: "View project";
+position: absolute;
+right: 14px;
+bottom: 14px;
+padding: 9px 12px;
+background: rgba(242, 238, 231, .92);
+font-size: 9px;
+letter-spacing: .12em;
+text-transform: uppercase;
+opacity: 0;
+transform: translateY(6px);
+transition: .25s ease;
+}
+
+.project-card:hover .project-image::after {
+opacity: 1;
+transform: translateY(0);
+}
+
+.about-image {
+isolation: isolate;
+}
+
+.about-image::after {
+content: "";
+position: absolute;
+inset: 0;
+box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+pointer-events: none;
+}
+
+.skill-item {
+transition:
+background .25s ease,
+transform .25s ease;
+}
+
+.skill-item:hover {
+background: rgba(152, 119, 95, .07);
+transform: translateY(-3px);
+}
+
+.skill-symbol {
+color: var(--accent);
+}
+
+.sketch-card {
+transition: transform .3s ease;
+}
+
+.sketch-card:hover {
+transform: translateY(-5px);
+}
+
+.sketch-card img {
+transition: none;
+}
+
+.contact-section {
+position: relative;
+overflow: hidden;
+}
+
+.contact-section::before {
+content: "";
+position: absolute;
+right: 7%;
+top: -90px;
+width: 220px;
+height: 220px;
+border: 1px solid rgba(152, 119, 95, .25);
+border-radius: 50%;
+}
+
+.contact-content,
+.contact-section .eyebrow {
+position: relative;
+z-index: 1;
+}
+
+.back-to-top {
+position: fixed;
+right: 24px;
+bottom: 24px;
+z-index: 35;
+width: 44px;
+height: 44px;
+border: 1px solid var(--line);
+border-radius: 50%;
+background: rgba(242, 238, 231, .96);
+box-shadow: 0 8px 24px rgba(55, 49, 42, .12);
+cursor: pointer;
+opacity: 0;
+visibility: hidden;
+transform: translateY(10px);
+transition: .25s ease;
+}
+
+.back-to-top.is-visible {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+
+.back-to-top span {
+display: inline-block;
+font-size: 16px;
+transition: transform .2s ease;
+}
+
+.back-to-top:hover span {
+transform: translateY(-3px);
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(22px);
+transition:
+opacity .7s cubic-bezier(.2, .7, .2, 1),
+transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+.project-card.reveal:nth-child(2),
+.skill-item.reveal:nth-child(2),
+.sketch-card.reveal:nth-child(2) {
+transition-delay: .08s;
+}
+
+.project-card.reveal:nth-child(3),
+.skill-item.reveal:nth-child(3),
+.sketch-card.reveal:nth-child(3) {
+transition-delay: .16s;
+}
+
+@media (max-width: 760px) {
+.site-header.is-scrolled {
+height: 62px;
+}
+
+.project-card:hover,
+.sketch-card:hover,
+.skill-item:hover {
+transform: none;
+}
+
+.project-image::after {
+display: none;
+}
+
+.back-to-top {
+right: 16px;
+bottom: 16px;
+width: 42px;
+height: 42px;
+}
+
+.reveal {
+transform: translateY(14px);
+}
+}

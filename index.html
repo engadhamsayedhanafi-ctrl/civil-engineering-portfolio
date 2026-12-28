@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- يجعل الصفحة متجاوبة مع عرض شاشة الموبايل والكمبيوتر. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f2eee7">
+    <meta name="description" content="Adham Sayed — Civil Engineering Portfolio" data-cms-content="site.description">
+    <title data-cms-text="site.title">eng.adham_sayed|CEP</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png" data-cms-href="site.favicon">
+
+    <!-- خطوط العناوين والنصوص المستخدمة في التصميم. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- مكتبة أيقونات Font Awesome لحسابات التواصل؛ تحتاج اتصالًا بالإنترنت. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- ملف التصميم الرئيسي. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- مكتبة Lucide لأيقونتي فتح وإغلاق قائمة الموبايل. -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/portfolio-defaults.js" defer></script>
+    <script src="js/portfolio-cms.js" defer></script>
+
+    <!-- ملف الحركات والتفاعلات، ويعمل بعد قراءة HTML. -->
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ================= الرأس =================
+         الشريط العلوي: الشعار والاسم وروابط الأقسام.
+         تختفي روابط الكمبيوتر على الموبايل ويظهر زر القائمة. -->
+    <header class="site-header" id="top">
+
+        <a class="brand" href="#home" aria-label="Adham Sayed Home">
+            <img class="brand-mark" src="images/logo.png" alt="" data-cms-src="site.logo">
+            <span class="brand-name" data-cms-text="site.brandName">ADHAM SAYED</span>
+        </a>
+
+        <!-- روابط التنقل التي تظهر على الشاشات الكبيرة. -->
+        <nav class="desktop-nav" aria-label="Main navigation">
+            <a class="nav-link is-active" href="#home" data-cms-text="navigation.labels.0">Home</a>
+            <a class="nav-link" href="#about" data-cms-text="navigation.labels.1">About</a>
+            <a class="nav-link" href="#projects" data-cms-text="navigation.labels.2">Projects</a>
+            <a class="nav-link" href="#sketchbook" data-cms-text="navigation.labels.3">Sketchbook</a>
+            <a class="nav-link" href="#contact" data-cms-text="navigation.labels.4">Contact</a>
+        </nav>
+
+        <!-- زر فتح قائمة الموبايل؛ لا يوجد زر للتبديل بين الوضعين الداكن والفاتح. -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu">
+            <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+    </header>
+
+
+    <!-- ================= قائمة الموبايل =================
+         تبدأ القائمة الجانبية مغلقة، ويتحكم JavaScript في فتحها وإغلاقها. -->
+    <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+    <aside
+        class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Mobile navigation"
+        aria-hidden="true">
+
+        <div class="mobile-menu-header">
+
+            <a class="brand" href="#home">
+                <img class="brand-mark" src="images/logo.png" alt="" data-cms-src="site.logo">
+                <span class="brand-name" data-cms-text="site.brandName">ADHAM SAYED</span>
+            </a>
+
+            <!-- زر إغلاق القائمة الجانبية. -->
+            <button
+                class="menu-close"
+                id="menuClose"
+                type="button"
+                aria-label="Close navigation menu">
+                <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- روابط الأقسام نفسها بتنسيق مناسب للموبايل. -->
+        <nav class="mobile-nav" aria-label="Mobile navigation links">
+            <a class="mobile-nav-link is-active" href="#home">
+                <span>01</span> <span data-cms-text="navigation.labels.0">Home</span>
+            </a>
+            <a class="mobile-nav-link" href="#about">
+                <span>02</span> <span data-cms-text="navigation.labels.1">About</span>
+            </a>
+            <a class="mobile-nav-link" href="#projects">
+                <span>03</span> <span data-cms-text="navigation.labels.2">Projects</span>
+            </a>
+            <a class="mobile-nav-link" href="#sketchbook">
+                <span>04</span> <span data-cms-text="navigation.labels.3">Sketchbook</span>
+            </a>
+            <a class="mobile-nav-link" href="#contact">
+                <span>05</span> <span data-cms-text="navigation.labels.4">Contact</span>
+            </a>
+        </nav>
+
+        <!-- عبارة معمارية تظهر أسفل روابط الأقسام. -->
+        <p class="menu-note">
+            CIVIL ENGINEERING SHAPES SAFE STRUCTURES,
+            LIVABLE CITIES AND THE FUTURE.
+        </p>
+
+        <!-- روابط التواصل في القائمة الجانبية؛ تظهر الأيقونة واسم المستخدم. -->
+        <div class="social-links menu-socials">
+
+            <a
+                class="social-link"
+                href="https://www.facebook.com/share/1J9hNDA1RM/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook: @eng.adhamsayed">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                <span>@eng.adhamsayed</span>
+            </a>
+
+            <a
+                class="social-link"
+                href="https://wa.me/201551866326"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp: @eng.adham_sayed">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <span>@eng.adham_sayed</span>
+            </a>
+
+            <a
+                class="social-link"
+                href="https://www.instagram.com/eng.adham_sayed?psln=MTJkZWI5MXR3anFhbg=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram: @eng.adham_sayed">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                <span>@eng.adham_sayed</span>
+            </a>
+        </div>
+    </aside>
+
+
+    <main>
+
+        <!-- ================= الواجهة الرئيسية =================
+             أول قسم يظهر للزائر، ويضم الاسم والتخصص والنبذة والصورة الشخصية. -->
+        <section class="hero section-anchor" id="home">
+
+            <!-- خلفية زخرفية معمارية خافتة. -->
+            <div class="hero-sketch" aria-hidden="true"></div>
+
+            <div class="hero-copy">
+
+                <p class="hello-line">
+                    <span data-cms-text="hero.greeting">Hello, I'm</span>
+                </p>
+
+                <h1><span data-cms-text="hero.firstName">ADHAM</span> <span data-cms-text="hero.lastName">SAYED</span></h1>
+
+                <p class="hero-role" data-cms-text="hero.role">CIVIL ENGINEER</p>
+
+                <p class="hero-intro">
+                    <span data-cms-text="hero.introLineOne">Designing spaces. Exploring ideas.</span><br>
+                    <span data-cms-text="hero.introLineTwo">Building a vision.</span>
+                </p>
+
+                <!-- أيقونات التواصل وأسماء الحسابات بجوارها. -->
+                <div class="social-links hero-socials" aria-label="Social media links">
+
+                    <a
+                        class="social-link"
+                        data-cms-href="hero.socials.0.url"
+                        href="https://www.facebook.com/share/1J9hNDA1RM/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook: @eng.adhamsayed">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        <span data-cms-text="hero.socials.0.account">@eng.adhamsayed</span>
+                    </a>
+
+                    <a
+                        class="social-link"
+                        data-cms-href="hero.socials.1.url"
+                        href="https://wa.me/201551866326"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp: @eng.adham_sayed">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span data-cms-text="hero.socials.1.account">@eng.adham_sayed</span>
+                    </a>
+
+                    <a
+                        class="social-link"
+                        data-cms-href="hero.socials.2.url"
+                        href="https://www.instagram.com/eng.adham_sayed?psln=MTJkZWI5MXR3anFhbg=="
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram: @eng.adham_sayed">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        <span data-cms-text="hero.socials.2.account">@eng.adham_sayed</span>
+                    </a>
+                </div>
+
+                <!-- ينقل هذا الرابط الزائر إلى قسم المشاريع. -->
+                <a class="scroll-cue" href="#about">
+                    <span class="scroll-cue-circle" aria-hidden="true"></span>
+                    <span data-cms-text="navigation.scrollCue">SCROLL DOWN</span>
+                </a>
+            </div>
+
+            <!-- الصورة الشخصية والعبارة المعمارية الجانبية. -->
+            <div class="hero-visual">
+
+                <div class="portrait-frame">
+                    <!-- مسار صورتك الشخصية التي استبدلتها في النسخة الأصلية. -->
+                    <img
+                        src="images/Profile_Image.jpeg"
+                        alt="Portrait of Adham Sayed"
+                        data-cms-src="hero.portrait"
+                        data-cms-alt="hero.portraitAlt">
+                </div>
+
+                <p class="hero-side-note" data-cms-text="hero.sideNote">
+                    CIVIL ENGINEERING SHAPES SAFE STRUCTURES,
+                    LIVABLE CITIES AND THE FUTURE.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ================= قسم نبذة عني =================
+             صورة معمارية واقتباس بجانب النبذة والبيانات الشخصية. -->
+        <section class="content-section about-section section-anchor" id="about">
+
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85"
+                    alt="Civil engineering structural space"
+                    data-cms-src="about.image"
+                    data-cms-alt="about.imageAlt">
+
+                <blockquote>
+                    “<span data-cms-text="about.quoteLineOne">Spaces shape</span><br>
+                    <span data-cms-text="about.quoteLineTwo">how we live,</span><br>
+                    <span data-cms-text="about.quoteLineThree">think and feel.</span>”
+                </blockquote>
+            </div>
+
+            <div class="about-copy">
+
+                <p class="eyebrow" data-cms-text="about.eyebrow">ABOUT ME</p>
+                <h2 data-cms-text="about.title">Who I Am</h2>
+
+                <p class="about-description" data-cms-text="about.description">
+                    I'm a civil engineer passionate about analyzing structures,
+                    creating efficient designs, and developing infrastructure
+                    that serves people and communities. I enjoy technical
+                    drawing, structural modeling, and continuous learning.
+                </p>
+
+                <!-- بياناتك الأساسية؛ عدّل النصوص بما يناسب معلوماتك الفعلية. -->
+                <dl class="personal-details">
+                    <dt data-cms-text="about.details.0.label">Name</dt>
+                    <dd data-cms-text="about.details.0.value">Adham Sayed</dd>
+
+                    <dt data-cms-text="about.details.1.label">Field</dt>
+                    <dd data-cms-text="about.details.1.value">Civil Engineering</dd>
+
+                    <dt data-cms-text="about.details.2.label">Role</dt>
+                    <dd data-cms-text="about.details.2.value">Civil Engineer</dd>
+
+                    <dt data-cms-text="about.details.3.label">Interests</dt>
+                    <dd data-cms-text="about.details.3.value">Structures / BIM / Site Engineering</dd>
+
+                    <dt data-cms-text="about.details.4.label">Current</dt>
+                    <dd data-cms-text="about.details.4.value">Developing my engineering portfolio</dd>
+                </dl>
+            </div>
+        </section>
+
+
+        <!-- ================= قسم المشاريع =================
+             ثلاث بطاقات لمشاريع معمارية؛ الصور والأسماء الحالية أمثلة مؤقتة. -->
+        <section class="content-section projects-section section-anchor" id="projects">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow" data-cms-text="projects.eyebrow">FEATURED PROJECTS</p>
+                    <h2 data-cms-text="projects.title">Selected Works</h2>
+                </div>
+
+                <a class="view-all" href="#projects">
+                    <span data-cms-text="projects.viewAll">View All Projects</span> <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <div class="project-grid">
+
+                <!-- بطاقة المشروع الأول. -->
+                <article class="project-card">
+                    <a class="project-image" href="#contact" aria-label="Community Center details" data-cms-href="projects.items.0.url">
+                        <img
+                            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                            alt="Structural engineering project"
+                            data-cms-src="projects.items.0.image"
+                            data-cms-alt="projects.items.0.imageAlt">
+                    </a>
+
+                    <p class="project-number" data-cms-text="projects.items.0.number">01</p>
+
+                    <div class="project-title-row">
+                        <h3 data-cms-text="projects.items.0.title">Structural Analysis</h3>
+                        <a href="#contact" aria-label="Community Center details" data-cms-href="projects.items.0.url">→</a>
+                    </div>
+
+                    <p class="project-meta"><span data-cms-text="projects.items.0.category">Academic Project</span> <span>/</span> <span data-cms-text="projects.items.0.year">2026</span></p>
+                </article>
+
+                <!-- بطاقة المشروع الثاني. -->
+                <article class="project-card">
+                    <a class="project-image" href="#contact" aria-label="Residential Complex details" data-cms-href="projects.items.1.url">
+                        <img
+                            src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85"
+                            alt="Reinforced concrete project"
+                            data-cms-src="projects.items.1.image"
+                            data-cms-alt="projects.items.1.imageAlt">
+                    </a>
+
+                    <p class="project-number" data-cms-text="projects.items.1.number">02</p>
+
+                    <div class="project-title-row">
+                        <h3 data-cms-text="projects.items.1.title">Concrete Structure</h3>
+                        <a href="#contact" aria-label="Residential Complex details" data-cms-href="projects.items.1.url">→</a>
+                    </div>
+
+                    <p class="project-meta"><span data-cms-text="projects.items.1.category">Academic Project</span> <span>/</span> <span data-cms-text="projects.items.1.year">2025</span></p>
+                </article>
+
+                <!-- بطاقة المشروع الثالث. -->
+                <article class="project-card">
+                    <a class="project-image" href="#contact" aria-label="Tourism Center details" data-cms-href="projects.items.2.url">
+                        <img
+                            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+                            alt="Infrastructure planning project"
+                            data-cms-src="projects.items.2.image"
+                            data-cms-alt="projects.items.2.imageAlt">
+                    </a>
+
+                    <p class="project-number" data-cms-text="projects.items.2.number">03</p>
+
+                    <div class="project-title-row">
+                        <h3 data-cms-text="projects.items.2.title">Infrastructure Planning</h3>
+                        <a href="#contact" aria-label="Tourism Center details" data-cms-href="projects.items.2.url">→</a>
+                    </div>
+
+                    <p class="project-meta"><span data-cms-text="projects.items.2.category">Academic Project</span> <span>/</span> <span data-cms-text="projects.items.2.year">2025</span></p>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- ================= قسم المهارات =================
+             أسماء البرامج أمثلة؛ احتفظ بالبرامج التي تستخدمها فقط. -->
+        <section class="content-section skills-section" id="skills">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow" data-cms-text="skills.eyebrow">SKILLS &amp; TOOLS</p>
+                    <h2 data-cms-text="skills.title">What I Work With</h2>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <span class="skill-symbol" data-cms-text="skills.items.0.symbol">A</span>
+                    <span data-cms-text="skills.items.0.name">AutoCAD</span>
+                </div>
+
+                <div class="skill-item">
+                    <span class="skill-symbol" data-cms-text="skills.items.1.symbol">R</span>
+                    <span data-cms-text="skills.items.1.name">Revit</span>
+                </div>
+
+                <div class="skill-item">
+                    <span class="skill-symbol" data-cms-text="skills.items.2.symbol">ET</span>
+                    <span data-cms-text="skills.items.2.name">ETABS</span>
+                </div>
+
+                <div class="skill-item">
+                    <span class="skill-symbol" data-cms-text="skills.items.3.symbol">SA</span>
+                    <span data-cms-text="skills.items.3.name">SAP2000</span>
+                </div>
+
+                <div class="skill-item">
+                    <span class="skill-symbol" data-cms-text="skills.items.4.symbol">B</span>
+                    <span data-cms-text="skills.items.4.name">BIM</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= قسم لوحات الرسم الهندسي =================
+             لوحات الرسم اليدوي من السنة الأولى للهندسة المدنية. -->
+        <section class="content-section sketchbook-section section-anchor" id="sketchbook">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow" data-cms-text="sketchbook.eyebrow">FIRST-YEAR CIVIL ENGINEERING</p>
+                    <h2 data-cms-text="sketchbook.title">Technical Drawing Sheets</h2>
+                </div>
+            </div>
+
+            <div class="sketch-grid">
+                <article class="sketch-card">
+                    <div class="sketch-stack" role="group" aria-roledescription="slideshow" aria-label="Drawing sheets 01 to 05">
+                        <button class="sketch-slide is-active" type="button" data-sheet="01" data-drawing-src="images/civil-drawings/civil-drawing-01.jpg" data-cms-drawing-src="sketchbook.groups.0.items.0.src" aria-label="Open drawing sheet 01">
+                            <img src="images/civil-drawings/civil-drawing-01.jpg" alt="Hand-drafted civil engineering drawing sheet 01" data-cms-src="sketchbook.groups.0.items.0.src" data-cms-alt="sketchbook.groups.0.items.0.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="02" data-drawing-src="images/civil-drawings/civil-drawing-02.jpg" data-cms-drawing-src="sketchbook.groups.0.items.1.src" aria-label="Open drawing sheet 02">
+                            <img src="images/civil-drawings/civil-drawing-02.jpg" alt="Hand-drafted civil engineering drawing sheet 02" data-cms-src="sketchbook.groups.0.items.1.src" data-cms-alt="sketchbook.groups.0.items.1.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="03" data-drawing-src="images/civil-drawings/civil-drawing-03.jpg" data-cms-drawing-src="sketchbook.groups.0.items.2.src" aria-label="Open drawing sheet 03">
+                            <img src="images/civil-drawings/civil-drawing-03.jpg" alt="Hand-drafted civil engineering drawing sheet 03" data-cms-src="sketchbook.groups.0.items.2.src" data-cms-alt="sketchbook.groups.0.items.2.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="04" data-drawing-src="images/civil-drawings/civil-drawing-04.jpg" data-cms-drawing-src="sketchbook.groups.0.items.3.src" aria-label="Open drawing sheet 04">
+                            <img src="images/civil-drawings/civil-drawing-04.jpg" alt="Hand-drafted civil engineering drawing sheet 04" data-cms-src="sketchbook.groups.0.items.3.src" data-cms-alt="sketchbook.groups.0.items.3.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="05" data-drawing-src="images/civil-drawings/civil-drawing-05.jpg" data-cms-drawing-src="sketchbook.groups.0.items.4.src" aria-label="Open drawing sheet 05">
+                            <img src="images/civil-drawings/civil-drawing-05.jpg" alt="Hand-drafted civil engineering drawing sheet 05" data-cms-src="sketchbook.groups.0.items.4.src" data-cms-alt="sketchbook.groups.0.items.4.alt" loading="lazy" decoding="async">
+                        </button>
+                        <span class="sketch-counter" aria-hidden="true">01 / 05</span>
+                    </div>
+                    <h3 data-cms-text="sketchbook.groups.0.title">Drawing Sheets 01–05</h3>
+                    <p data-cms-text="sketchbook.groups.0.subtitle">First-Year Civil Engineering</p>
+                </article>
+
+                <article class="sketch-card">
+                    <div class="sketch-stack" role="group" aria-roledescription="slideshow" aria-label="Drawing sheets 06 to 10">
+                        <button class="sketch-slide is-active" type="button" data-sheet="06" data-drawing-src="images/civil-drawings/civil-drawing-06.jpg" data-cms-drawing-src="sketchbook.groups.1.items.0.src" aria-label="Open drawing sheet 06">
+                            <img src="images/civil-drawings/civil-drawing-06.jpg" alt="Hand-drafted civil engineering drawing sheet 06" data-cms-src="sketchbook.groups.1.items.0.src" data-cms-alt="sketchbook.groups.1.items.0.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="07" data-drawing-src="images/civil-drawings/civil-drawing-07.jpg" data-cms-drawing-src="sketchbook.groups.1.items.1.src" aria-label="Open drawing sheet 07">
+                            <img src="images/civil-drawings/civil-drawing-07.jpg" alt="Hand-drafted civil engineering drawing sheet 07" data-cms-src="sketchbook.groups.1.items.1.src" data-cms-alt="sketchbook.groups.1.items.1.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="08" data-drawing-src="images/civil-drawings/civil-drawing-08.jpg" data-cms-drawing-src="sketchbook.groups.1.items.2.src" aria-label="Open drawing sheet 08">
+                            <img src="images/civil-drawings/civil-drawing-08.jpg" alt="Hand-drafted civil engineering drawing sheet 08" data-cms-src="sketchbook.groups.1.items.2.src" data-cms-alt="sketchbook.groups.1.items.2.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="09" data-drawing-src="images/civil-drawings/civil-drawing-09.jpg" data-cms-drawing-src="sketchbook.groups.1.items.3.src" aria-label="Open drawing sheet 09">
+                            <img src="images/civil-drawings/civil-drawing-09.jpg" alt="Hand-drafted civil engineering drawing sheet 09" data-cms-src="sketchbook.groups.1.items.3.src" data-cms-alt="sketchbook.groups.1.items.3.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="10" data-drawing-src="images/civil-drawings/civil-drawing-10.jpg" data-cms-drawing-src="sketchbook.groups.1.items.4.src" aria-label="Open drawing sheet 10">
+                            <img src="images/civil-drawings/civil-drawing-10.jpg" alt="Hand-drafted civil engineering drawing sheet 10" data-cms-src="sketchbook.groups.1.items.4.src" data-cms-alt="sketchbook.groups.1.items.4.alt" loading="lazy" decoding="async">
+                        </button>
+                        <span class="sketch-counter" aria-hidden="true">01 / 05</span>
+                    </div>
+                    <h3 data-cms-text="sketchbook.groups.1.title">Drawing Sheets 06–10</h3>
+                    <p data-cms-text="sketchbook.groups.1.subtitle">First-Year Civil Engineering</p>
+                </article>
+
+                <article class="sketch-card">
+                    <div class="sketch-stack" role="group" aria-roledescription="slideshow" aria-label="Drawing sheets 11 to 15">
+                        <button class="sketch-slide is-active" type="button" data-sheet="11" data-drawing-src="images/civil-drawings/civil-drawing-11.jpg" data-cms-drawing-src="sketchbook.groups.2.items.0.src" aria-label="Open drawing sheet 11">
+                            <img src="images/civil-drawings/civil-drawing-11.jpg" alt="Hand-drafted civil engineering drawing sheet 11" data-cms-src="sketchbook.groups.2.items.0.src" data-cms-alt="sketchbook.groups.2.items.0.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="12" data-drawing-src="images/civil-drawings/civil-drawing-12.jpg" data-cms-drawing-src="sketchbook.groups.2.items.1.src" aria-label="Open drawing sheet 12">
+                            <img src="images/civil-drawings/civil-drawing-12.jpg" alt="Hand-drafted civil engineering drawing sheet 12" data-cms-src="sketchbook.groups.2.items.1.src" data-cms-alt="sketchbook.groups.2.items.1.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="13" data-drawing-src="images/civil-drawings/civil-drawing-13.jpg" data-cms-drawing-src="sketchbook.groups.2.items.2.src" aria-label="Open drawing sheet 13">
+                            <img src="images/civil-drawings/civil-drawing-13.jpg" alt="Hand-drafted civil engineering drawing sheet 13" data-cms-src="sketchbook.groups.2.items.2.src" data-cms-alt="sketchbook.groups.2.items.2.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="14" data-drawing-src="images/civil-drawings/civil-drawing-14.jpg" data-cms-drawing-src="sketchbook.groups.2.items.3.src" aria-label="Open drawing sheet 14">
+                            <img src="images/civil-drawings/civil-drawing-14.jpg" alt="Hand-drafted civil engineering drawing sheet 14" data-cms-src="sketchbook.groups.2.items.3.src" data-cms-alt="sketchbook.groups.2.items.3.alt" loading="lazy" decoding="async">
+                        </button>
+                        <button class="sketch-slide" type="button" data-sheet="15" data-drawing-src="images/civil-drawings/civil-drawing-15.jpg" data-cms-drawing-src="sketchbook.groups.2.items.4.src" aria-label="Open drawing sheet 15">
+                            <img src="images/civil-drawings/civil-drawing-15.jpg" alt="Hand-drafted civil engineering drawing sheet 15" data-cms-src="sketchbook.groups.2.items.4.src" data-cms-alt="sketchbook.groups.2.items.4.alt" loading="lazy" decoding="async">
+                        </button>
+                        <span class="sketch-counter" aria-hidden="true">01 / 05</span>
+                    </div>
+                    <h3 data-cms-text="sketchbook.groups.2.title">Drawing Sheets 11–15</h3>
+                    <p data-cms-text="sketchbook.groups.2.subtitle">First-Year Civil Engineering</p>
+                </article>
+            </div>
+        </section>
+
+        <dialog class="drawing-dialog" id="drawingDialog" aria-label="Drawing preview">
+            <button class="drawing-dialog-close" id="drawingDialogClose" type="button" aria-label="Close preview">&times;</button>
+            <button class="drawing-dialog-nav drawing-dialog-prev" id="drawingDialogPrev" type="button" aria-label="Previous drawing">&larr;</button>
+            <figure>
+                <img id="drawingPreviewImage" src="" alt="">
+                <figcaption id="drawingPreviewCaption"></figcaption>
+            </figure>
+            <button class="drawing-dialog-nav drawing-dialog-next" id="drawingDialogNext" type="button" aria-label="Next drawing">&rarr;</button>
+        </dialog>
+
+
+    </main>
+
+    <!-- خلفية واحدة مشتركة لقسم التواصل والتذييل. -->
+    <div class="contact-footer">
+        <section class="contact-section section-anchor" id="contact">
+
+            <div class="contact-content">
+
+                <div>
+                    <p class="eyebrow" data-cms-text="contact.eyebrow">GET IN TOUCH</p>
+                    <h2 data-cms-text="contact.title">Let's Connect</h2>
+                </div>
+
+                <div class="contact-socials">
+
+                    <a
+                        class="social-link"
+                        data-cms-href="contact.socials.0.url"
+                        href="https://www.facebook.com/share/1J9hNDA1RM/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook: @eng.adhamsayed">
+                        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                        <span><span data-cms-text="contact.socials.0.label">Facebook</span> · <span data-cms-text="contact.socials.0.account">@eng.adhamsayed</span></span>
+                    </a>
+
+                    <a
+                        class="social-link"
+                        data-cms-href="contact.socials.1.url"
+                        href="https://wa.me/201551866326"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp: @eng.adham_sayed">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span><span data-cms-text="contact.socials.1.label">WhatsApp</span> · <span data-cms-text="contact.socials.1.account">@eng.adham_sayed</span></span>
+                    </a>
+
+                    <a
+                        class="social-link"
+                        data-cms-href="contact.socials.2.url"
+                        href="https://www.instagram.com/eng.adham_sayed?psln=MTJkZWI5MXR3anFhbg=="
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram: @eng.adham_sayed">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                        <span><span data-cms-text="contact.socials.2.label">Instagram</span> · <span data-cms-text="contact.socials.2.account">@eng.adham_sayed</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <span data-cms-text="contact.copyright">© Adham Sayed 2027</span>
+            <span data-cms-text="contact.footerText">Civil Engineering</span>
+        </footer>
+    </div>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+        <span aria-hidden="true">↑</span>
+    </button>
+
+</body>
+</html>
