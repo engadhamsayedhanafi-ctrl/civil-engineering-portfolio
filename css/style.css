@@ -522,7 +522,7 @@ justify-content: center;
 /* إطار الصورة والطبقات البنية خلفها. */
 .portrait-frame {
 width: min(330px, 68%);
-height: 350px;
+aspect-ratio: 330 / 430;
 
 position: relative;
 margin-left: 4%;
@@ -559,7 +559,8 @@ background: rgba(83, 78, 70, .7);
 /* ضبط الصورة داخل الإطار. */
 .portrait-frame img {
 height: 100%;
-filter: saturate(.62);
+object-fit: cover;
+object-position: 50% 80%;
 }
 
 /* العبارة الموجودة بجوار الصورة. */
@@ -1083,7 +1084,7 @@ white-space: normal;
 
 .portrait-frame {
 width: 60%;
-height: 300px;
+aspect-ratio: 330 / 430;
 margin-left: 0;
 }
 
@@ -1222,7 +1223,7 @@ justify-content: flex-start;
 }
 
 .portrait-frame {
-width: 61%;
+width: 207px;
 height: 270px;
 margin-left: 12%;
 }
@@ -1441,6 +1442,8 @@ padding-left: 0;
 
 .portrait-frame {
 width: min(100%, 300px);
+height: auto;
+aspect-ratio: 330 / 430;
 margin-left: 0;
 }
 
@@ -1574,7 +1577,6 @@ transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .5s ease;
 
 .portrait-frame:hover img {
 transform: scale(1.025);
-filter: saturate(.82);
 }
 
 .project-card {
